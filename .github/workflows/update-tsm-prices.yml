@@ -4,7 +4,7 @@ name: Update TSM prices
 # them same-origin (no CORS). The browser cannot fetch these files directly
 # (the TSM host sends no CORS headers) and the public CORS proxies the page
 # falls back to are unreliable, so we fetch server-side here and commit the
-# result. index.html serves items.csv / items-era.csv as its "hosted (repo)"
+# result. index.html serves items.csv / items-era.csv / items-forever*.csv as its "hosted (repo)"
 # price source.
 
 on:
@@ -34,6 +34,8 @@ jobs:
           UA: "consumecost.github.io TSM price mirror (+https://github.com/consumecost/consumecost.github.io)"
           ANNIVERSARY_URL: "https://public-data.tradeskillmaster.com/classic/eu-fresh/realm/thunderstrike-alliance/items.csv"
           ERA_URL: "https://public-data.tradeskillmaster.com/classic/eu/region/items.csv"
+          FOREVER_URL: "https://public-data.tradeskillmaster.com/forever/eu/region/items.csv"
+          FOREVER_US_URL: "https://public-data.tradeskillmaster.com/forever/us/region/items.csv"
         run: |
           set -uo pipefail
 
@@ -61,10 +63,12 @@ jobs:
           fail=0
           fetch "$ANNIVERSARY_URL" items.csv     || fail=1
           fetch "$ERA_URL"         items-era.csv || fail=1
+          fetch "$FOREVER_URL"     items-forever.csv || fail=1
+          fetch "$FOREVER_US_URL"  items-forever-us.csv || fail=1
 
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add items.csv items-era.csv
+          git add items.csv items-era.csv items-forever.csv items-forever-us.csv
           if git diff --cached --quiet; then
             echo "No price changes to commit."
           else
