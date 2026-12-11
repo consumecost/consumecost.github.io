@@ -324,7 +324,7 @@
 </div>
 
 <footer>
-  Counting method: short buffs &amp; potions via cast events (exact); flasks (120&nbsp;min, persist through death — wipes never double-count), elixirs (60&nbsp;min) and scrolls (30&nbsp;min) are estimated from buff uptime bands against fight boundaries — estimates, since logs only see combat time. Drums: cost per use = item price / 50 charges. Mana Emeralds &amp; Healthstones count as 0&nbsp;g (conjured). WoW Forever: food, oils, stones &amp; poisons are counted from their casts (foods sharing a "Nutritious Food" spell are grouped and priced as the best-selling one); any flask or elixir counts toward Flask/Elix coverage; Jujus are priced from the AH value of their E'ko (3 E'ko per Mau'ari turn-in, assumed 5 Jujus); other BoP items (Blasted Lands buffs, poisons) carry editable estimates since they never reach the auction house. <span id="version"></span>
+  Counting method: short buffs &amp; potions via cast events (exact); flasks (120&nbsp;min, persist through death — wipes never double-count), elixirs (60&nbsp;min) and scrolls (30&nbsp;min) are estimated from buff uptime bands against fight boundaries — estimates, since logs only see combat time. Drums: cost per use = item price / 50 charges. Mana Emeralds &amp; Healthstones count as 0&nbsp;g (conjured). WoW Forever: food, oils, stones &amp; poisons are counted from their casts (foods sharing a "Nutritious Food" spell are grouped and priced as the best-selling one); any flask or elixir counts toward Flask/Elix coverage; Jujus are priced from the AH value of their E'ko (3 E'ko per Mau'ari turn-in = 3 Jujus, i.e. 1 E'ko each); other BoP items (Blasted Lands buffs, poisons) carry editable estimates since they never reach the auction house. <span id="version"></span>
 </footer>
 </div>
 
@@ -459,8 +459,8 @@ const TRACKED_TBC = [
 // Every consumable recommended in the wowtbc.gg WoW Forever class guides (all 27 specs).
 // Spell IDs from the Wowhead "forever" database (item use-effect spell = cast ID = buff aura ID).
 // Durations follow the Forever tooltips — many elixirs are 30 min there (e.g. Mongoose), not 60.
-// E'ko per Juju: 3 E'ko per Mau'ari turn-in, assumed to reward 5 Jujus -> 0.6. Change it here if that's off.
-const EKO_PER_JUJU = 3/5;
+// E'ko per Juju: a Mau'ari turn-in takes 3 E'ko and rewards 3 Jujus -> 1 E'ko per Juju.
+const EKO_PER_JUJU = 3/3;
 const TRACKED_FOREVER = [
   // Flasks (2h, persist through death)
   {item:"Flask of Supreme Power",      id:13512,  m:"buff", dur:120, persist:true, cat:"flask", names:["Supreme Power"], guids:[17628]},
